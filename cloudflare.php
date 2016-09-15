@@ -3,7 +3,7 @@
 Plugin Name: CloudFlare
 Plugin URI: http://www.cloudflare.com/wiki/CloudFlareWordPressPlugin
 Description: CloudFlare integrates your blog with the CloudFlare platform.
-Version: 1.3.20
+Version: 1.3.21
 Author: Ian Pye, Jerome Chen, James Greene, Simon Moore, David Fritsch, John Wineman (CloudFlare Team)
 License: GPLv2
 */
@@ -34,6 +34,12 @@ require_once("IpRewrite.php");
 require_once("IpRange.php");
 
 use CloudFlare\IpRewrite;
+
+$_GET = array_map("cloudflare_filter_xss", $_GET);
+$_POST = array_map("cloudflare_filter_xss", $_POST);
+function cloudflare_filter_xss($input) {
+    return htmlentities($input, ENT_QUOTES | ENT_HTML5, "UTF-8");
+}
 
 // Make sure we don't expose any info if called directly
 if ( !function_exists( 'add_action' ) ) {
